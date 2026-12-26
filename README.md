@@ -1,4 +1,4 @@
-The US imported 683,000 barrels of crude oil a day from Venezuela in September 2026, against an average of 140,000 in 2025. That makes Venezuela the second-biggest source again, for the first time since 2012. Canada is far ahead, with 62% of the total. This dataset has US crude oil imports by country for every month since 1973.
+The US imported 683,000 barrels of crude oil a day from Venezuela in September 2026, against an average of 140,000 in 2025. Venezuela has been the second-biggest source every month since April 2026, for the first time since December 2012. Canada is far ahead, with 62% of the total. This dataset has US crude oil imports by country for every month since 1973.
 
 ## What stands out
 
