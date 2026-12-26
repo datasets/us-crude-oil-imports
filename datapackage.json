@@ -1,7 +1,7 @@
 {
   "name": "us-crude-oil-imports",
   "title": "US Crude Oil Imports by Country, Monthly",
-  "description": "Venezuela is again the second-biggest source of US crude oil imports: 683,000 barrels a day in September 2026, from 7,000 in July 2025. Canada sends 62%. Imports by month and country since 1973.",
+  "description": "Venezuela is again the second-biggest source of US crude oil imports: 683,000 barrels a day in September 2026, from 140,000 on average in 2025. Canada sends 62%. Imports by month and country since 1973.",
   "keywords": [
     "US crude oil imports",
     "oil imports by country",
@@ -93,12 +93,12 @@
           {
             "name": "opec",
             "type": "integer",
-            "description": "From countries that were members of OPEC, in thousand barrels a day."
+            "description": "From the countries the EIA counts as OPEC, in thousand barrels a day."
           },
           {
             "name": "persian_gulf",
             "type": "integer",
-            "description": "From Persian Gulf countries, in thousand barrels a day. 0 means the EIA lists none."
+            "description": "From Persian Gulf countries, in thousand barrels a day. From 1993. 0 means none."
           }
         ]
       }
@@ -133,7 +133,7 @@
           {
             "name": "thousand_barrels_a_day",
             "type": "integer",
-            "description": "Crude oil imports, in thousand barrels a day. Months with none have no row."
+            "description": "Crude oil imports, in thousand barrels a day. Months with none, or under 500 barrels a day, have no row."
           }
         ]
       }
@@ -499,7 +499,7 @@
     },
     {
       "name": "canada",
-      "title": "Canada sent more crude oil to the US than all other countries together in 2025 and 2026",
+      "title": "Canada has sent the US more crude oil than all other countries together every month from November 2018 to September 2026",
       "description": "US crude oil imports, million barrels a day, since January 1973.",
       "resources": [
         "monthly"
@@ -661,7 +661,7 @@
               "color": "#6b7280",
               "align": "left",
               "dx": 4,
-              "dy": -172
+              "dy": -228
             },
             "encoding": {
               "x": {

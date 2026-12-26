@@ -38,6 +38,7 @@ CODES = """Albania ALB;Algeria DZA;Angola AGO;Argentina ARG;Australia AUS;Azerba
 ISO = dict(x.rsplit(" ", 1) for x in CODES.split(";"))
 PLAIN = {"Bahama Islands": "Bahamas", "Ivory Coast (Cote d'Ivore)": "Ivory Coast", "Turkiye": "Türkiye", "Virgin Islands": "US Virgin Islands"}
 GROUPS = {"Persian Gulf Countries": "persian_gulf", "OPEC Countries": "opec", "Non-OPEC Countries": None}
+GULF = ["Bahrain", "Iran", "Iraq", "Kuwait", "Qatar", "Saudi Arabia", "United Arab Emirates"]
 days, cols = workbook(URL)
 month = lambda d: d[:7] + "-01"
 total = {month(d): v for d, v in cols["U.S. Imports of Crude Oil (Thousand Barrels per Day)"].items()}
@@ -59,8 +60,11 @@ for m in months:
     # before 1995 the EIA names no country for up to 16% of a month's imports
     assert -.01 * total[m] - 3 <= gap[m] <= (.01 if m >= "1995-01-01" else .17) * total[m] + 3, ("countries do not add up to the total", m, gap[m])
     if m >= "1993-01-01": assert abs(total[m] - groups["OPEC Countries"].get(m, 0) - groups["Non-OPEC Countries"][m]) <= 3, ("OPEC and the rest do not add up", m)
+    if m >= "1993-01-01":   # the Gulf total starts here; a blank is a true zero only if its members have none
+        assert abs(groups["Persian Gulf Countries"].get(m, 0) - sum(countries[c].get(m, 0) for c in GULF)) <= 5, ("Gulf total does not match its countries", m)
+    assert groups["OPEC Countries"].get(m, 0) > 0, ("no OPEC total", m)
     g = lambda t: f"{t.get(m, 0):.0f}"
-    rows.append({"month": m, "total": g(total), "canada": g(countries["Canada"]), "mexico": g(countries["Mexico"]), "saudi_arabia": g(countries["Saudi Arabia"]), "venezuela": g(countries["Venezuela"]), "opec": g(groups["OPEC Countries"]), "persian_gulf": g(groups["Persian Gulf Countries"])})
+    rows.append({"month": m, "total": g(total), "canada": g(countries["Canada"]), "mexico": g(countries["Mexico"]), "saudi_arabia": g(countries["Saudi Arabia"]), "venezuela": g(countries["Venezuela"]), "opec": g(groups["OPEC Countries"]), "persian_gulf": g(groups["Persian Gulf Countries"]) if m >= "1993-01-01" else ""})
     out += [{"month": m, "country": PLAIN.get(c, c), "iso3": ISO[c], "thousand_barrels_a_day": f"{v:.0f}"} for c, v in sorted(here.items())]
 f = ROOT / "data" / "by-country.csv"
 if f.exists():   # countries mixed up: many published figures gone or very different
